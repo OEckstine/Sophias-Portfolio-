@@ -1,0 +1,402 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #f7f4ef;
+  --dark: #1e1e1e;
+  --text: #2a2a2a;
+  --muted: #888;
+  --btn-blue: #a8ccd7;
+  --btn-pink: #e8b4b8;
+  --btn-sage: #9db89a;
+  --btn-tan: #c9aa8a;
+  --btn-warm: #b5856a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Abhaya Libre', serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 48px;
+  height: 80px;
+  background: var(--cream);
+}
+
+.nav-logo {
+  font-family: 'Abhaya Libre', serif;
+  font-weight: 600;
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Abhaya Libre', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  opacity: 1;
+}
+
+.nav-links a:hover {
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+/* HERO */
+#home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 48px 80px;
+  text-align: center;
+}
+
+.hero-name {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(5rem, 14vw, 14rem);
+  color: var(--text);
+  line-height: 1.05;
+  margin-bottom: 28px;
+  animation: fadeUp 1s ease both;
+}
+
+.hero-tagline {
+  font-family: 'Abhaya Libre', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  animation: fadeUp 1s 0.2s ease both;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: fadeUp 1s 0.5s ease both;
+}
+
+.hero-scroll-hint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: var(--muted);
+  margin: 8px auto 0;
+  animation: lineGrow 1.4s 1s ease both;
+}
+
+/* ABOUT */
+#about {
+  background: var(--dark);
+  color: #f0ebe4;
+  padding: 100px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+.about-text {
+  max-width: 700px;
+}
+
+.about-text .section-label {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.about-heading {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.about-body {
+  font-family: 'Abhaya Libre', serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #aaa;
+}
+
+/* CONNECT */
+#connect {
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  padding: 80px 48px;
+  min-height: 600px;
+}
+
+.connect-top {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  width: 100%;
+}
+
+.connect-img {
+  object-fit: cover;
+  width: 400px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.connect-right {
+  position: relative;
+  flex: 1;
+  height: 500px;
+}
+
+.connect-heading {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 10rem;
+  line-height: 1.1;
+  text-align; left;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  width: 100%;
+}
+
+/* Button base */
+.connect-btn {
+  position: absolute;
+  display: inline-block;
+  font-family: 'Abhaya Libre', serif;
+  font-size: 1.1rem;
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+  z-index: 2;
+  pointer-events: all;
+  transition: opacity 0.2s;
+}
+
+.connect-btn:hover { opacity: 0.85; }
+
+/* Button colors */
+.btn-instagram { background: var(--btn-blue); }
+.btn-linkedin  { background: var(--btn-sage); }
+.btn-TikTok    { background: var(--btn-pink); font-style: italic; }
+.btn-contact   { background: var(--btn-warm); }
+
+/* Scattered positions */
+.btn-instagram { top: 40px;  left: 70%; transform: rotate(-4deg); }
+.btn-linkedin  { top: 32%;  left: 64%; transform: rotate(3deg); }
+.btn-contact   { bottom: 70px; left: 76%; transform: rotate(-2deg); }
+.btn-TikTok    { top: 55%;  left: 87%; transform: rotate(5deg); }
+
+/* FOOTER */
+footer {
+  background: var(--cream);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+
+.footer-name {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 2.2rem;
+  color: var(--text);
+}
+
+.footer-copy {
+  font-family: 'Abhaya Libre', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* WORK PAGE */
+body.work main {
+  flex: 1;
+  padding-top: 65px;
+}
+
+.work-section {
+  padding: 80px 48px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.work-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 40px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.work-section-title {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text);
+}
+
+.work-section-count {
+  font-family: 'Abhaya Libre', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.work-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.work-card {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  min-height: 340px;
+  background: var(--cream);
+  border: 1px solid rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.work-card-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 56px;
+  gap: 14px;
+  border-right: 1px solid rgba(0,0,0,0.08);
+}
+
+.work-card-title {
+  font-family: 'Abhaya Libre', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.work-card-desc {
+  font-family: 'Abhaya Libre', serif;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.work-card-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.work-card-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-height: 500px;
+  max-width: 100%;
+}
+
+.phone-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 400px;
+}
+
+.phone-wrapper video {
+  position: absolute;
+  width: 82%;
+  height: 84%;
+  object-fit: cover;
+  border-radius: 44px;
+  z-index: 1;
+  top: 6%;
+}
+
+.phone-frame {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.phone-sticker {
+  position: absolute;
+  top: 75%;
+  left: 58%;
+  width: 10%;
+  height: auto;
+  z-index: 3;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lineGrow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { gap: 20px; }
+  #home { padding: 100px 24px 60px; }
+  #connect { padding: 80px 24px; }
+  .connect-top { flex-direction: column; }
+  .connect-img { width: 100%; }
+  .connect-right { height: 400px; }
+  .connect-heading { font-size: 6rem; }
+  #about { padding: 80px 24px; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+}
